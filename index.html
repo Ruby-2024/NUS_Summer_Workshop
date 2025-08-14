@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SketchCart — Minimal Line Art Drawing Robot</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <style>
+    :root{
+      --bg0:#0a0c10;
+      --bg1:#0e1320;
+      --gold:#ffd166;
+      --gold-soft:#f7c66a;
+      --card:#0f1729;
+      --border:rgba(255,255,255,.08);
+      --text:#e6e8ef;
+      --muted:#9fb0e6;
+    }
+    html,body{height:100%}
+    body{
+      margin:0; font-family:ui-sans-serif,system-ui,Segoe UI,Roboto; color:var(--text);
+      background: radial-gradient(1200px 800px at 80% -10%, rgba(255,209,102,.06), transparent),
+                  radial-gradient(800px 600px at -20% 10%, rgba(138,180,255,.06), transparent),
+                  linear-gradient(180deg,var(--bg0),var(--bg1));
+      overflow-x:hidden;
+    }
+    #particles-js{ position:fixed; inset:0; z-index:0; }
+
+    .navbar{ position:fixed; inset-inline:0; top:0; z-index:30; backdrop-filter:saturate(1.2) blur(10px);
+      background:linear-gradient(180deg, rgba(12,16,28,.75), rgba(12,16,28,.35)); border-bottom:1px solid var(--border); }
+    .brand{ background:linear-gradient(90deg,#8ab4ff, #c084fc); -webkit-background-clip:text; background-clip:text; color:transparent; font-weight:800 }
+    .lang-btn{ border:1px solid var(--border); border-radius:9999px; padding:.4rem .8rem; font-size:.85rem; }
+
+    .hero{ position:relative; z-index:1; padding-top:6.5rem; }
+    .typing{ border-right:2px solid var(--gold); white-space:nowrap; overflow:hidden }
+
+    .section-title{ font-weight:800; font-size:1.5rem; margin-bottom:1rem;
+      background:linear-gradient(90deg,var(--gold), #c084fc); -webkit-background-clip:text; background-clip:text; color:transparent }
+    .card{ background:var(--card); border:1px solid var(--border); border-radius:1rem; padding:1rem; box-shadow:0 10px 30px rgba(0,0,0,.25); }
+    .card.glow:hover{ box-shadow:0 0 0 1px rgba(255,209,102,.35), 0 10px 40px rgba(255,209,102,.15) }
+
+    .cert-img{ width:100%; aspect-ratio:4/3; object-fit:contain; border-radius:.75rem; border:2px solid var(--gold-soft); background:rgba(255,209,102,.05) }
+    .cert-caption{ text-align:center; margin-top:.5rem; color:#cbd5e1 }
+
+    .fade-in{ opacity:0; transform:translateY(16px); transition:all .8s ease }
+    .fade-in.show{ opacity:1; transform:none }
+
+    .video-wrap{ position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:1rem; }
+    .video-wrap iframe{ position:absolute; top:0; left:0; width:100%; height:100%; border:0 }
+
+    footer{ color:#9aa7bd }
+
+    @media (max-width:640px){ .typing{font-size:1.35rem} }
+  </style>
+</head>
+<body>
+  <div id="particles-js"></div>
+
+  <header class="navbar">
+    <nav class="max-w-6xl mx-auto flex items-center justify-between px-4 sm:px-6 py-4">
+      <a href="/" class="brand text-lg sm:text-xl">CS · Portfolio</a>
+      <div class="flex items-center gap-3">
+        <a href="/projects/" class="hidden sm:inline text-sm hover:text-[var(--gold)] transition" data-i18n="nav.projects">项目</a>
+        <a href="/research/" class="hidden sm:inline text-sm hover:text-[var(--gold)] transition" data-i18n="nav.research">科研</a>
+        <button id="langToggle" class="lang-btn hover:border-[var(--gold)] hover:text-[var(--gold)] transition">EN</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="hero relative">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 fade-in">
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight mb-3">
+          <span id="typeTitle1" class="typing block"></span>
+          <span id="typeTitle2" class="typing text-2xl sm:text-3xl text-[var(--gold)] block mt-2"></span>
+        </h1>
+        <p id="heroSubtitle" data-i18n="hero.subtitle" class="text-slate-300/90"></p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="#video" class="inline-flex items-center btn-primary px-4 py-2 rounded-full border border-[var(--border)] bg-gradient-to-r from-[#3b82f6] to-[#8b5cf6]">Demo</a>
+          <a href="#mywork" class="inline-flex items-center btn-ghost px-4 py-2 rounded-full border border-[var(--border)] text-[var(--gold)]">My Work</a>
+        </div>
+      </div>
+      <div class="lg:col-span-5 fade-in">
+        <div class="card glow">
+          <ul class="grid grid-cols-2 gap-3 text-sm">
+            <li class="card"><span data-i18n="stats.org">主办</span><b class="block mt-1">NUS SOC</b></li>
+            <li class="card"><span data-i18n="stats.rating">评级</span><b class="block mt-1">A+</b></li>
+            <li class="card"><span data-i18n="stats.stack">技术栈</span><b class="block mt-1">Python · OpenCV · linedraw</b></li>
+            <li class="card"><span data-i18n="stats.device">硬件</span><b class="block mt-1">SketchCart + balck pen</b></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="video" class="max-w-6xl mx-auto px-4 sm:px-6 mt-16 fade-in">
+      <h2 class="section-title" data-i18n="section.demo">🎬 项目演示</h2>
+      <div class="video-wrap card glow">
+        <iframe src="https://player.bilibili.com/player.html?bvid=BV1fBgczrELU&autoplay=0" allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-16 grid lg:grid-cols-2 gap-6">
+      <div class="card fade-in">
+        <h3 class="font-bold text-xl mb-2 section-title !mb-3" data-i18n="section.about">📌 项目介绍</h3>
+        <p class="text-slate-300" data-i18n="about.p1">SketchCart 能把人像照片转成 Minimal Line Art（极简线稿）并由智能小车用黑笔绘制。</p>
+        <p class="text-slate-300 mt-2" data-i18n="about.p2">该项目来自新加坡国立大学计算机学院（NUS SOC）Summer Workshop 深度学习方向，并获得 A+ 评级。</p>
+      </div>
+      <div class="card fade-in">
+        <h3 class="font-bold text-xl mb-2 section-title !mb-3" data-i18n="section.challenges">⚠️ 难点</h3>
+        <ul class="list-disc pl-5 space-y-2 text-slate-300">
+          <li data-i18n="ch.p1">传统 Canny 边缘把阴影误判为边缘，噪声多。</li>
+          <li data-i18n="ch.p2">LoRA+Stable Diffusion 受限于小数据集，可能缺鼻子/眼位歪斜。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="mywork" class="max-w-6xl mx-auto px-4 sm:px-6 mt-16 fade-in">
+      <h2 class="section-title" data-i18n="section.role">🧑‍💻 我的工作</h2>
+      <div class="grid lg:grid-cols-3 gap-6">
+        <div class="card glow">
+          <h4 class="font-semibold" data-i18n="role.step1.t">调研风格</h4>
+          <p class="text-slate-300 mt-1" data-i18n="role.step1.d">比较边缘检测与生成式方法，确定 Minimal Line Art 为硬件友好风格。</p>
+        </div>
+        <div class="card glow">
+          <h4 class="font-semibold" data-i18n="role.step2.t">方案迭代</h4>
+          <p class="text-slate-300 mt-1" data-i18n="role.step2.d">验证 Canny 与 LoRA/SD 的缺陷，转向 linedraw 矢量线条方案。</p>
+        </div>
+        <div class="card glow">
+          <h4 class="font-semibold" data-i18n="role.step3.t">参数调优</h4>
+          <p class="text-slate-300 mt-1" data-i18n="role.step3.d">通过 <code>contour_simplify</code> 控制线条简化，保留五官关键特征。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-16 fade-in">
+      <h2 class="section-title" data-i18n="section.certs">📜 证书展示</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="card glow">
+          <img class="cert-img" src="images/cert1.jpg" alt="Certificate Placeholder">
+          <div class="cert-caption" data-i18n="cert1">结业证书</div>
+        </div>
+        <div class="card glow">
+          <img class="cert-img" src="images/cert2.jpg" alt="Certificate Placeholder">
+          <div class="cert-caption" data-i18n="cert2">A+ 等级证书</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 循环滑动卡片区 -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-16 mb-20 fade-in">
+      <h2 class="section-title" data-i18n="section.cards">🖼️ 画廊</h2>
+      <div id="cardStack" class="relative w-full h-96 max-w-2xl mx-auto">
+        <div class="card absolute inset-0 glow" style="z-index:5;"><img src="images/project_imgs/1.jpg" class="w-full h-full object-contain rounded-xl" /></div>
+        <div class="card absolute inset-0 glow" style="z-index:4;"><img src="images/project_imgs/2.jpg" class="w-full h-full object-contain rounded-xl" /></div>
+        <div class="card absolute inset-0 glow" style="z-index:3;"><img src="images/project_imgs/3.jpg" class="w-full h-full object-contain rounded-xl" /></div>
+        <div class="card absolute inset-0 glow" style="z-index:2;"><img src="images/project_imgs/4.jpg" class="w-full h-full object-contain rounded-xl" /></div>
+        <div class="card absolute inset-0 glow" style="z-index:1;"><img src="images/project_imgs/5.jpg" class="w-full h-full object-contain rounded-xl" /></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 pb-10">
+    <div class="border-t border-[var(--border)] pt-6 text-sm text-slate-400">© 2025 Jiang Yangxiao. All rights reserved.</div>
+  </footer>
+
+  <script>
+    particlesJS('particles-js', {
+      particles: {
+        number: { value: 80, density: { enable: true, value_area: 900 } },
+        color: { value: '#FFD166' },
+        shape: { type: 'circle' },
+        opacity: { value: 0.6 },
+        size: { value: 2.5, random: true },
+        line_linked: { enable: true, distance: 140, color: '#FFD166', opacity: 0.45, width: 1 },
+        move: { enable: true, speed: 1.6 }
+      },
+      interactivity: {
+        detect_on: 'canvas',
+        events: { onhover: { enable: true, mode: 'grab' }, onclick: { enable: true, mode: 'push' } },
+        modes: { grab: { distance: 200, line_linked: { opacity: 0.85 } }, push: { particles_nb: 4 } }
+      },
+      retina_detect: true
+    });
+
+    const io = new IntersectionObserver((es, obs)=>{ es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); obs.unobserve(e.target);} }); },{threshold:.15});
+    document.querySelectorAll('.fade-in').forEach(el=>io.observe(el));
+
+    function typewriter(el, text, speed=64){
+      return new Promise(r=>{ let i=0; el.textContent=''; const t=setInterval(()=>{ el.textContent+=text.charAt(i++); if(i>=text.length){ clearInterval(t); r(); } }, speed); });
+    }
+
+const DICT = {
+  zh: {
+    'nav.projects':'项目',
+    'nav.research':'科研',
+    'hero.subtitle':'NUS 计算机学院 Summer Workshop 深度学习方向项目，最终评级 A+。',
+    'section.cards':'🖼️ 画廊',
+    'section.demo':'🎬 项目演示',
+    'section.about':'📌 项目介绍',
+    'section.challenges':'⚠️ 难点',
+    'section.role':'🧑‍💻 我的工作',
+    'section.certs':'📜 证书展示',
+    'role.step1.t':'调研风格',
+    'role.step1.d':'比较边缘检测与生成式方法，确定 Minimal Line Art 为硬件友好风格。',
+    'role.step2.t':'方案迭代',
+    'role.step2.d':'验证 Canny 与 LoRA/SD 的缺陷，转向 linedraw 矢量线条方案。',
+    'role.step3.t':'参数调优',
+    'role.step3.d':'通过 contour_simplify 控制线条简化，保留五官关键特征。',
+    'cert1':'结业证书',
+    'cert2':'A+ 等级证书',
+    'cert3':'作品证书 3',
+    'cert4':'作品证书 4',
+    'cert5':'作品证书 5',
+    'about.p1':'SketchCart 能把人像照片转成 Minimal Line Art（极简线稿）并由智能小车用黑笔绘制。',
+    'about.p2':'该项目来自新加坡国立大学计算机学院（NUS SOC）Summer Workshop 深度学习方向，并获得 A+ 评级。',
+    'ch.p1':'传统 Canny 边缘把阴影误判为边缘，噪声多。',
+    'ch.p2':'LoRA+Stable Diffusion 受限于小数据集，可能缺鼻子/眼位歪斜。',
+    'stats.org':'主办',
+    'stats.rating':'评级',
+    'stats.stack':'技术栈',
+    'stats.device':'硬件'
+  },
+  en: {
+    'nav.projects':'Projects',
+    'nav.research':'Research',
+    'hero.subtitle':'NUS School of Computing Summer Workshop (Deep Learning), final rating A+.',
+    'section.cards':'🖼️ Gallary',
+    'section.demo':'🎬 Project Demo',
+    'section.about':'📌 About Project',
+    'section.challenges':'⚠️ Challenges',
+    'section.role':'🧑‍💻 My Work',
+    'section.certs':'📜 Certificates',
+    'role.step1.t':'Style Research',
+    'role.step1.d':'Compared edge detection and generative methods to determine Minimal Line Art as hardware-friendly style.',
+    'role.step2.t':'Solution Iteration',
+    'role.step2.d':'Verified flaws of Canny and LoRA/SD, shifted to linedraw vector line solution.',
+    'role.step3.t':'Parameter Tuning',
+    'role.step3.d':'Used contour_simplify to control line simplification, preserving key facial features.',
+    'cert1':'Completion Certificate',
+    'cert2':'A+ Grade Certificate',
+    'cert3':'Work Certificate 3',
+    'cert4':'Work Certificate 4',
+    'cert5':'Work Certificate 5',
+    'about.p1':'SketchCart can convert portrait photos into Minimal Line Art and then have a smart rover draw them with a black pen.',
+    'about.p2':'The project originated from the Summer Workshop on Deep Learning at the School of Computing, National University of Singapore (NUS SOC), and received an A+ grade.',
+    'ch.p1':'Traditional Canny edges misdetect shadows as edges, noisy results.',
+    'ch.p2':'LoRA+Stable Diffusion limited by small dataset, may miss nose/eye positions.',
+    'stats.org':'Organizer',
+    'stats.rating':'Rating',
+    'stats.stack':'Tech Stack',
+    'stats.device':'Hardware'
+  }
+};
+
+    function applyI18n(lang){
+      window.__LANG__ = lang; document.documentElement.lang = (lang==='en'?'en':'zh');
+      document.querySelectorAll('[data-i18n]').forEach(el=>{ const k=el.getAttribute('data-i18n'); if(DICT[lang][k]) el.textContent = DICT[lang][k]; });
+      document.getElementById('langToggle').textContent = lang==='en' ? '中文' : 'EN';
+      startTypewriter();
+    }
+    async function detectDefaultLang(){
+      const saved = localStorage.getItem('lang');
+      if(saved){ applyI18n(saved); return; }
+      applyI18n('zh');
+    }
+    document.getElementById('langToggle').addEventListener('click',()=>{ const next = (window.__LANG__==='zh') ? 'en' : 'zh'; localStorage.setItem('lang', next); applyI18n(next); });
+
+    async function startTypewriter(){
+      const t1 = (window.__LANG__==='en') ? 'SketchCart' : 'SketchCart 项目';
+      const t2 = (window.__LANG__==='en') ? 'Minimal Line Art Drawing Robot' : '极简线稿绘图小车';
+      const el1 = document.getElementById('typeTitle1');
+      const el2 = document.getElementById('typeTitle2');
+      await typewriter(el1, t1);
+      await typewriter(el2, t2);
+    }
+
+    window.addEventListener('DOMContentLoaded', ()=>{ detectDefaultLang(); });
+
+    // 循环卡片逻辑
+    (function(){
+      const stack = document.getElementById('cardStack');
+      let cards = Array.from(stack.children);
+      let isDragging = false;
+      let startX=0, currentX=0, offsetX=0;
+
+      function updateCards() {
+        cards.forEach((c,i)=>{
+          c.style.zIndex = cards.length - i;
+          const scale = 1 - i*0.04;
+          const y = i*10;
+          c.style.transform = `translateX(0px) translateY(${y}px) scale(${scale}) rotate(0deg)`;
+        });
+      }
+
+      function moveTopCard(dx, rotation) {
+        const top = cards[0];
+        top.style.transform = `translateX(${dx}px) translateY(0px) scale(1) rotate(${rotation}deg)`;
+      }
+
+      function releaseTopCard(dx) {
+        const threshold = 100;
+        if(dx > threshold) {
+          const bottom = cards.pop();
+          cards.unshift(bottom);
+          resetTopCard();
+        } else if(dx < -threshold) {
+          const topCard = cards.shift();
+          cards.push(topCard);
+          resetTopCard();
+        } else {
+          resetTopCard();
+        }
+        updateCards();
+      }
+
+      function resetTopCard() {
+        cards[0].style.transition = 'transform 0.3s ease';
+        cards[0].style.transform = 'translateX(0px) translateY(0px) scale(1) rotate(0deg)';
+        setTimeout(()=>cards[0].style.transition='', 300);
+      }
+
+      function onDragStart(e) {
+        isDragging = true;
+        startX = e.type.startsWith('touch') ? e.touches[0].clientX : e.clientX;
+        currentX = startX;
+        offsetX = 0;
+      }
+      function onDragMove(e) {
+        if(!isDragging) return;
+        const x = e.type.startsWith('touch') ? e.touches[0].clientX : e.clientX;
+        offsetX = x - startX;
+        const rot = offsetX/10;
+        moveTopCard(offsetX, rot);
+      }
+      function onDragEnd(e) {
+        if(!isDragging) return;
+        isDragging=false;
+        releaseTopCard(offsetX);
+      }
+
+      cards[0].addEventListener('mousedown', onDragStart);
+      cards[0].addEventListener('touchstart', onDragStart);
+      window.addEventListener('mousemove', onDragMove);
+      window.addEventListener('touchmove', onDragMove);
+      window.addEventListener('mouseup', onDragEnd);
+      window.addEventListener('touchend', onDragEnd);
+
+      updateCards();
+
+      setInterval(()=>{
+        if(isDragging) return;
+        const bottom = cards.pop();
+        cards.unshift(bottom);
+        updateCards();
+      }, 4000);
+
+    })();
+  </script>
+</body>
+</html>
